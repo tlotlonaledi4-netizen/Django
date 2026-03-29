@@ -1,0 +1,52 @@
+{% extends 'issues/base.html' %}
+
+{% block content %}
+<section class="panel animate-fade-up">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">About this website</span>
+            <h1>Community issue reporting made easier.</h1>
+            <p>This website is a simple prototype for FixMyStreet: it lets residents report street problems, view their history, and track progress like a parcel.</p>
+        </div>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <h3>What it does</h3>
+            <p>Users can report potholes, broken streetlights, water leaks, and more. Each report is saved in a central issue history for the community.</p>
+        </div>
+        <div class="about-card">
+            <h3>How it helps</h3>
+            <p>It improves transparency by making reports visible and by showing simple status stages for each issue.</p>
+        </div>
+        <div class="about-card">
+            <h3>Design promise</h3>
+            <p>The site focuses on a clear interface, readable content, and easy navigation so people with limited digital skills can still use it.</p>
+        </div>
+    </div>
+
+    <section class="panel about-panel">
+        <h2>Site purpose</h2>
+        <p>This website is designed to help residents report public problems and track whether authorities are responding. It aims to reduce frustration by offering straightforward feedback.</p>
+    </section>
+
+    <section class="panel about-panel">
+        <h2>How it works</h2>
+        <ul>
+            <li>Report a new issue using the form.</li>
+            <li>Check the history page to review reports.</li>
+            <li>Open an issue detail page to follow status updates.</li>
+        </ul>
+    </section>
+
+    <section class="panel about-panel">
+        <h2>Goals</h2>
+        <ul>
+            <li>Make reporting fast and easy.</li>
+            <li>Provide clear status stages.</li>
+            <li>Keep the interface clean and accessible.</li>
+            <li>Build trust through transparency.</li>
+        </ul>
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'issues/base.html' %}
+
+{% block content %}
+<section class="panel animate-fade-up">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">Issue history</span>
+            <h1>Browse community reports</h1>
+            <p>View the current queue of issues, their status, and the latest municipal updates.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'report_issue' %}">Report new issue</a>
+    </div>
+
+    {% if issues %}
+    <div class="issue-list">
+        {% for issue in issues %}
+        <article class="issue-row">
+            <div>
+                <h2>{{ issue.title }}</h2>
+                <p class="meta">{{ issue.get_category_display }} • {{ issue.location }} • {{ issue.created_at|date:'M d, Y' }}</p>
+            </div>
+            <div class="row-actions">
+                <span class="status status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+                <a href="{% url 'issue_detail' issue.id %}">Details</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-card">
+        <h3>No issue history available</h3>
+        <p>There are no reports yet. Add the first one to help the community improve local services.</p>
+        <a class="button" href="{% url 'report_issue' %}">Report an issue</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

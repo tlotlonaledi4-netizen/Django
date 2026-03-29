@@ -1,0 +1,44 @@
+{% extends 'issues/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="report-page animate-fade-up">
+    <div class="report-panel">
+        <div class="panel-copy">
+            <span class="eyebrow">New report</span>
+            <h1>Report a street problem in your area.</h1>
+            <p>Complete this form with a clear title, category, and location so the maintenance team can respond faster.</p>
+            <ul class="report-hints">
+                <li>Use a short, descriptive title.</li>
+                <li>Choose one category for the issue.</li>
+                <li>Add the nearest street name or landmark.</li>
+            </ul>
+        </div>
+        <div class="report-visual">
+            <img src="{% static 'issues/images/report-illustration.svg' %}" alt="Report illustration">
+        </div>
+    </div>
+
+    <div class="panel form-panel">
+        <h2>Submit report</h2>
+        <p>Enter your issue details below. Once submitted, you will be able to track its progress.</p>
+        <div class="form-instruction">
+            <p><strong>Tip:</strong> Use an exact location, a specific title, and a clear problem description so the issue can be handled faster.</p>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                <div class="form-row">{{ form.title.label_tag }}{{ form.title }}<span class="field-help">e.g. Broken streetlight on Main Street</span></div>
+                <div class="form-row">{{ form.category.label_tag }}{{ form.category }}</div>
+                <div class="form-row">{{ form.location.label_tag }}{{ form.location }}<span class="field-help">e.g. Corner of 5th Avenue and Church Road</span></div>
+                <div class="form-row">{{ form.description.label_tag }}{{ form.description }}<span class="field-help">Describe exactly what you saw and where.</span></div>
+            </div>
+            <div class="form-footer">
+                <p class="form-note">Your report will appear in Issue History after submission. Authorities can update status there.</p>
+            </div>
+            <button type="submit" class="button">Send report</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'issues/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="detail-page animate-fade-up">
+    <div class="detail-header detail-header-large">
+        <div>
+            <span class="eyebrow">Issue detail</span>
+            <h1>{{ issue.title }}</h1>
+            <p class="meta">{{ issue.get_category_display }} • {{ issue.location }}</p>
+        </div>
+        <div class="detail-badge">
+            <span class="status status-{{ issue.status }}">{{ issue.get_status_display }}</span>
+            <small>Last updated {{ issue.updated_at|date:'M d, Y' }}</small>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <div class="panel detail-card">
+            <h2>Issue description</h2>
+            <p>{{ issue.description }}</p>
+        </div>
+        <div class="panel detail-card status-card">
+            <h2>Municipality update</h2>
+            <p>{% if issue.municipality_note %}{{ issue.municipality_note }}{% else %}No update has been added yet. Check back for the next status change.{% endif %}</p>
+            <p class="meta">This page follows a parcel-tracking style metaphor: each report moves through stages from report to closure.</p>
+            <img src="{% static 'issues/images/hero-illustration.svg' %}" alt="Status update illustration">
+        </div>
+    </div>
+
+    <section class="progress-steps">
+        <h3>Progress tracker</h3>
+        <ol>
+            <li class="active">Reported</li>
+            <li class="{% if issue.status != 'reported' %}active{% endif %}">In progress</li>
+            <li class="{% if issue.status == 'fixed' or issue.status == 'closed' %}active{% endif %}">Fixed</li>
+            <li class="{% if issue.status == 'closed' %}active{% endif %}">Closed</li>
+        </ol>
+    </section>
+</section>
+{% endblock %}

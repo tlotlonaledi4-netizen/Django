@@ -1,0 +1,76 @@
+{% extends 'issues/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero hero-home">
+    <div class="hero-copy animate-fade-up">
+        <span class="eyebrow">FixMyStreet</span>
+        <h1>Report community issues and track progress from start to finish.</h1>
+        <p class="lead">A modest yet modern website for reporting potholes, broken streetlights, water leaks and other neighbourhood problems. Submit an issue, follow its status, and stay informed.</p>
+        <div class="hero-actions">
+            <a class="button" href="{% url 'report_issue' %}">Report an issue</a>
+            <a class="button button-secondary" href="{% url 'issue_list' %}">View issue history</a>
+        </div>
+        <div class="hero-badges">
+            <span>Simple reporting</span>
+            <span>Clear tracking</span>
+            <span>Community transparency</span>
+        </div>
+    </div>
+    <div class="hero-visual animate-pop">
+        <img src="{% static 'issues/images/hero-illustration.svg' %}" alt="Website illustration">
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card animate-fade-up delay-1">
+        <img src="{% static 'issues/images/report-illustration.svg' %}" alt="Report issue illustration">
+        <h3>Report issues fast</h3>
+        <p>Use the report form to submit a description, pick a category, and add the location. The process is designed to be easy for every user.</p>
+    </article>
+    <article class="feature-card animate-fade-up delay-2">
+        <img src="{% static 'issues/images/tracking-illustration.svg' %}" alt="Tracking progress illustration">
+        <h3>Track every report</h3>
+        <p>Follow your issue through status stages. The detail page shows when a report is received, processed, fixed, and closed.</p>
+    </article>
+    <article class="feature-card animate-fade-up delay-3">
+        <img src="{% static 'issues/images/help-illustration.svg' %}" alt="Support illustration">
+        <h3>Stay informed</h3>
+        <p>The website keeps issue history visible so residents know what has been reported and how it is being handled.</p>
+    </article>
+</section>
+
+<section class="section-panel animate-fade-up delay-4">
+    <div class="section-panel-copy">
+        <span class="eyebrow">How it works</span>
+        <h2>Designed for clear communication</h2>
+        <p>This website is built to reduce frustration by making issue reporting easy, improving feedback, and showing progress like a delivery tracker.</p>
+    </div>
+    <div class="report-hints">
+        <p><strong>Step 1:</strong> Report an issue with a title, category, location and description.</p>
+        <p><strong>Step 2:</strong> View your report in issue history and open its detail page.</p>
+        <p><strong>Step 3:</strong> Track status updates and see when work is complete.</p>
+    </div>
+</section>
+
+<section class="latest-issues animate-fade-up delay-5">
+    <div class="section-heading">
+        <h2>Built features</h2>
+        <p>The website supports issue submission, history tracking, and detailed status feedback for every report.</p>
+    </div>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <h3>Submit an issue</h3>
+            <p>The Report page collects all needed information so municipal staff can respond quickly.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Review issue history</h3>
+            <p>Open the history page to see all reports and their current status in one place.</p>
+        </article>
+        <article class="feature-card">
+            <h3>Track report progress</h3>
+            <p>Details pages display issue descriptions and placeholder status updates for clear follow-up.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}
